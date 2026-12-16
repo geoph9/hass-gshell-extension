@@ -1,0 +1,308 @@
+# Russian translation for hass-gshell.
+# Copyright (C) 2026
+# This file is distributed under the same license as the hass-gshell package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hass-gshell\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-07-06 14:35+0200\n"
+"PO-Revision-Date: 2026-12-16 18:50+0200\n"
+"Last-Translator: User\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#: extension.js:230
+msgid "HASS Events"
+msgstr "События HASS"
+
+#: extension.js:234
+msgid "Start Home Assistant"
+msgstr "Запустить Home Assistant"
+
+#: extension.js:238
+msgid "Stop Home Assistant"
+msgstr "Остановить Home Assistant"
+
+#: extension.js:242
+msgid "Close Home Assistant"
+msgstr "Закрыть Home Assistant"
+
+#: extension.js:247
+msgid "Refresh"
+msgstr "Обновить"
+
+#: extension.js:258
+msgid "Preferences"
+msgstr "Настройки"
+
+#: extension.js:289
+msgid "Toggle:"
+msgstr "Переключатели:"
+
+#: prefs.js:37 prefs.js:41
+msgid "General Settings"
+msgstr "Общие настройки"
+
+#: prefs.js:49 schemas/org.gnome.shell.extensions.hass-data.gschema.xml:34
+msgid "Refresh sensors"
+msgstr "Обновлять датчики"
+
+#: prefs.js:55
+msgid "Panel Icon Options:"
+msgstr "Параметры значка на панели:"
+
+#: prefs.js:79
+msgid "Togglables"
+msgstr "Переключатели"
+
+#: prefs.js:83
+msgid "Choose which togglables should appear in the menu:"
+msgstr "Выберите переключатели для отображения в меню:"
+
+#: prefs.js:102
+msgid ""
+"No togglable found. Please check your Home-Assistant connection settings."
+msgstr ""
+"Переключатели не найдены. Проверьте настройки подключения к Home Assistant."
+
+#: prefs.js:167
+msgid "Sensors"
+msgstr "Датчики"
+
+#: prefs.js:171
+msgid "Choose which sensors should appear on the panel:"
+msgstr "Выберите датчики для отображения на панели:"
+
+#: prefs.js:190
+msgid "No sensor found. Please check your Home-Assistant connection settings."
+msgstr ""
+"Датчики не найдены. Проверьте настройки подключения к Home Assistant."
+
+#: prefs.js:290
+msgid "Access Token"
+msgstr "Токен доступа"
+
+#: utils.js:303 utils.js:325
+#, javascript-format
+msgid "Error toggling %s"
+msgstr "Ошибка переключения %s"
+
+#: utils.js:304
+#, javascript-format
+msgid "Error occured trying to toggle %s: entity not found."
+msgstr "Ошибка при переключении %s: объект не найден."
+
+#: utils.js:309
+#, javascript-format
+msgid "%s toggled on"
+msgstr "%s включено"
+
+#: utils.js:310
+#, javascript-format
+msgid "%s successfully toggled on."
+msgstr "Объект %s успешно включён."
+
+#: utils.js:314
+#, javascript-format
+msgid "%s toggled off"
+msgstr "%s выключено"
+
+#: utils.js:315
+#, javascript-format
+msgid "%s successfully toggled off."
+msgstr "Объект %s успешно выключен."
+
+#: utils.js:319
+#, javascript-format
+msgid "%s toggled"
+msgstr "%s переключено"
+
+#: utils.js:320
+#, javascript-format
+msgid "%s successfully toggled."
+msgstr "Объект %s успешно переключён."
+
+#: utils.js:326
+#, javascript-format
+msgid "Error occured trying to toggle %s."
+msgstr "Произошла ошибка при попытке переключить %s."
+
+#: utils.js:344
+msgid "Home-Assistant start event triggered"
+msgstr "Событие запуска Home Assistant отправлено"
+
+#: utils.js:345
+msgid "Home-Assistant start event successfully triggered."
+msgstr "Событие запуска Home Assistant успешно отправлено."
+
+#: utils.js:349
+msgid "Home-Assistant stop event triggered"
+msgstr "Событие остановки Home Assistant отправлено"
+
+#: utils.js:350
+msgid "Home-Assistant stop event successfully triggered."
+msgstr "Событие остановки Home Assistant успешно отправлено."
+
+#: utils.js:354
+msgid "Home-Assistant close event triggered"
+msgstr "Событие закрытия Home Assistant отправлено"
+
+#: utils.js:355
+msgid "Home-Assistant close event successfully triggered."
+msgstr "Событие закрытия Home Assistant успешно отправлено."
+
+#: utils.js:359
+msgid "Home-Assistant event triggered"
+msgstr "Событие Home Assistant отправлено"
+
+#: utils.js:360
+msgid "Home-Assistant event successfully triggered."
+msgstr "Событие Home Assistant успешно отправлено."
+
+#: utils.js:366
+msgid "Error triggering Home-Assistant start event"
+msgstr "Ошибка отправки события запуска Home Assistant"
+
+#: utils.js:367
+msgid "Error occured triggering Home-Assistant start event."
+msgstr "Произошла ошибка при отправке события запуска Home Assistant."
+
+#: utils.js:371
+msgid "Error triggering Home-Assistant stop event"
+msgstr "Ошибка отправки события остановки Home Assistant"
+
+#: utils.js:372
+msgid "Error occured triggering Home-Assistant stop event."
+msgstr "Произошла ошибка при отправке события остановки Home Assistant."
+
+#: utils.js:376
+msgid "Error triggering Home-Assistant close event"
+msgstr "Ошибка отправки события закрытия Home Assistant"
+
+#: utils.js:377
+msgid "Error occured triggering Home-Assistant close event."
+msgstr "Произошла ошибка при отправке события закрытия Home Assistant."
+
+#: utils.js:381
+msgid "Error triggering Home-Assistant event"
+msgstr "Ошибка отправки события Home Assistant"
+
+#: utils.js:382
+msgid "Error occured triggering Home-Assistant event."
+msgstr "Произошла ошибка при отправке события Home Assistant."
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:16
+msgid "Panel Icon."
+msgstr "Значок на панели."
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:17
+msgid "The default icon that will be visible in the panel."
+msgstr "Значок по умолчанию, отображаемый на верхней панели."
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:22
+msgid "Complete list of valid panel icons for the extension."
+msgstr "Полный список доступных значков панели для расширения."
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:23
+msgid ""
+"The paths have to be relative to the directory where the 'extension.js' file "
+"is located."
+msgstr ""
+"Пути должны быть указаны относительно каталога, в котором находится файл "
+"'extension.js'."
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:28
+msgid "Refresh Rate"
+msgstr "Частота обновления"
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:29
+msgid ""
+"The refresh rate for the weather statistics in seconds (works only if "
+"\"Refresh Temperature/Humidity Sensors\" is enabled)."
+msgstr ""
+"Интервал обновления показателей в секундах (работает только при включённом "
+"параметре «Обновлять датчики»)."
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:35
+msgid ""
+"Whether or not you want to refresh the temperature and/or humidity sensor "
+"values."
+msgstr ""
+"Обновлять ли автоматически значения датчиков температуры и/или влажности."
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:40
+msgid "Show notifications"
+msgstr "Показывать уведомления"
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:41
+msgid "Show notifications when enable/disable togglables or on HASS events."
+msgstr ""
+"Показывать уведомления при включении/выключении устройств или при событиях HASS."
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:46
+msgid "URL"
+msgstr "URL-адрес"
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:47
+msgid "The url where your hass instance is hosted."
+msgstr "URL-адрес, по которому размещён ваш сервер Home Assistant."
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:52
+msgid "Home-Assistant entities's state cache."
+msgstr "Кэш состояний объектов Home Assistant."
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:53
+msgid ""
+"Home-Assistant entities's state cache. It is meant to be filled "
+"automatically on start-up or after pressing the 'Refresh' button in the "
+"Preferences menu."
+msgstr ""
+"Кэш состояний объектов Home Assistant. Заполняется автоматически при запуске "
+"или после нажатия кнопки «Обновить» в меню настроек."
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:58
+msgid "Entity ids for home-assistant switches."
+msgstr "Идентификаторы объектов (Entity ID) для переключателей Home Assistant."
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:59
+msgid ""
+"Entity ids for home-assistant switches. E.g. switch.livingroom_lights_relay."
+msgstr ""
+"Идентификаторы объектов для переключателей Home Assistant. Например: "
+"switch.livingroom_lights_relay."
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:64
+msgid "Entity ids for home assistant sensors."
+msgstr "Идентификаторы объектов (Entity ID) для датчиков Home Assistant."
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:65
+msgid ""
+"Entity ids for home-assistant sensors. E.g. sensor.livingroom_temperature."
+msgstr ""
+"Идентификаторы объектов для датчиков Home Assistant. Например: "
+"sensor.livingroom_temperature."
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:70
+msgid "Enable debug mode"
+msgstr "Включить режим отладки"
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:71
+msgid ""
+"When this mode is enabled, more logged messages could be seen in the journal."
+msgstr ""
+"Когда этот режим включён, в системном журнале будет записываться больше "
+"отладочных сообщений."
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:82
+msgid "Home Assistant Extension - Shortcut Key"
+msgstr "Расширение Home Assistant — горячая клавиша"
+
+#: schemas/org.gnome.shell.extensions.hass-data.gschema.xml:83
+msgid "Shortcut key on how to open the extension's menu from the tray."
+msgstr "Сочетание клавиш для открытия меню расширения из системного лотка."
+
