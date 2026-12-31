@@ -7,5 +7,5 @@
   "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
   "url": "https://github.com/geoph9/hass-gshell-extension",
   "uuid": "hass-gshell@geoph9-on-github",
-  "version": 26.1
+  "version": 26.99
 }

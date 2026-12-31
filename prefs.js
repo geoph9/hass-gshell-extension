@@ -22,7 +22,7 @@ function matchesQuery(query, text) {
 
 class SettingsPage {
     constructor(type, window, mscOptions) {
-        if (type !== "togglable" && type !== "runnable" && type !== "sensor")
+        if (type !== "togglable" && type !== "runnable" && type !== "pushbutton" && type !== "sensor")
             throw new Error(`Type ${type} is not supported in SettingsPage`)
 
         this.type = type;
@@ -48,6 +48,10 @@ class SettingsPage {
                 title = _('Runnables');
                 iconName = "system-shutdown-symbolic";
                 break;
+            case "pushbutton":
+                title = _('Push Buttons');
+                iconName = "system-shutdown-symbolic";
+                break;
             case "sensor":
                 title = _('Sensors');
                 iconName = "weather-clear-symbolic";
@@ -62,6 +66,8 @@ class SettingsPage {
     get groupTitle() {
         if (this.type === "sensor")
             return _("Choose which sensors should appear in the panel:");
+        if (this.type === "pushbutton")
+            return _("Choose which push buttons should appear in the menu:");
         return _(`Choose which ${this.type}s should appear in the menu:`);
     }
 
@@ -293,9 +299,10 @@ class SettingsPage {
         }
 
         if (!entries.length) {
-            let row = SettingsPage.createTextRow(
-                _(`No ${this.type} found. Please check your Home-Assistant connection settings.`)
-            );
+            let message = this.type === "pushbutton"
+                ? _("No push button found. Please check your Home-Assistant connection settings.")
+                : _(`No ${this.type} found. Please check your Home-Assistant connection settings.`);
+            let row = SettingsPage.createTextRow(message);
             this.rows.push(row);
             this.group.add(row);
             return;
@@ -504,6 +511,7 @@ export default class HassPrefs extends ExtensionPreferences  {
 
         this.togglablesPage = new SettingsPage("togglable", this.window, this._mscOptions);
         this.runnablesPage = new SettingsPage("runnable", this.window, this._mscOptions);
+        this.pushButtonsPage = new SettingsPage("pushbutton", this.window, this._mscOptions);
         this.sensorsPage = new SettingsPage("sensor", this.window, this._mscOptions);
         Utils.init(
             this.metadata.uuid,
@@ -521,6 +529,8 @@ export default class HassPrefs extends ExtensionPreferences  {
             this.togglablesPage = null;
             this.runnablesPage.destroy();
             this.runnablesPage = null;
+            this.pushButtonsPage.destroy();
+            this.pushButtonsPage = null;
             this.sensorsPage.destroy();
             this.sensorsPage = null;
             Utils.disable();
@@ -532,6 +542,7 @@ export default class HassPrefs extends ExtensionPreferences  {
         
         this.togglablesPage.build();
         this.runnablesPage.build();
+        this.pushButtonsPage.build();
         this.sensorsPage.build();
 
         // Enable search on settings

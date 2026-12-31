@@ -2,7 +2,7 @@
 
 This is a simple gnome shell extension which allows you to control your home assistant setup from your gnome desktop. 
 
-Currently, the extension supports temperature (and humidity) sensors, toggling lights and switches and turning on scenes and scripts. 
+Currently, the extension supports temperature (and humidity) sensors, toggling lights and switches, turning on scenes and scripts and pressing push buttons (button helpers and button entities).
 In addition, you can also use this extension in order to send `start`, `stop` or `close` events to your Home Assistant instance. 
 
 ## Contents
@@ -19,6 +19,7 @@ In addition, you can also use this extension in order to send `start`, `stop` or
     - [Opening the Menu](#opening-the-menu)
     - [Preferences (Settings)](#preferences-settings)
     - [Changing the Togglables](#changing-the-togglables)
+    - [Changing the Push Buttons](#changing-the-push-buttons)
 - [Security](#security)
 - [Updating](#updating)
 - [Removing the Extension](#removing-the-extension)
@@ -132,7 +133,7 @@ By pressing the `Preferences` button you will get the following:
 
 ![Preferences](screenshots/general_settings.png?raw=true "How the preferences/settings appear.")
 
-Currently, there are four pages. Generic settings, togglables (lights/switches), runnables (scenes/scripts) and sensors.
+Currently, there are five pages. Generic settings, togglables (lights/switches), runnables (scenes/scripts), push buttons (button helpers and button entities) and sensors.
 In the general settings, you are prompted to enter the URL and Long-Live Access Token of your Home Assistant instance.
 
 The rest of the options are self-describing. About the temperature and humidity id, they are only needed if the 
@@ -158,6 +159,10 @@ two togglable entities and I use both of them. If I unchecked the switch.kitchen
 By default, all togglables will appear. If you only want a subset of the switches, you can do that here. 
 
 The same applies to the `Runnables` page with scene and script entities.
+
+### Changing the Push Buttons
+
+The `Push Buttons` page lists your Home Assistant button helpers (`input_button.*`) and button entities (`button.*`). Select the ones you want to access from the tray menu: each enabled push button appears there as `Press: <name>` and calls the corresponding `input_button.press` or `button.press` service when activated. Unlike togglables, push buttons have no on/off state, so pressing one simply triggers it (and updates the last-pressed timestamp for a button helper).
 
 ### Ordering and Grouping the Panel Sensors
 
