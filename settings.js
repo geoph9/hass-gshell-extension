@@ -6,6 +6,7 @@ export const HASS_URL = 'hass-url';
 export const HASS_ENTITIES_CACHE = 'hass-entities-cache';
 export const HASS_ENABLED_ENTITIES = 'hass-enabled-entities';
 export const HASS_ENABLED_RUNNABLES = 'hass-enabled-runnables';
+export const HASS_ENABLED_PUSH_BUTTONS = 'hass-enabled-pushbuttons';
 export const HASS_ENABLED_SENSOR_IDS = 'hass-enabled-sensor-ids';
 export const SHOW_NOTIFICATIONS_KEY = 'show-notifications';
 export const DO_REFRESH = 'sensors-refresh';
@@ -160,6 +161,14 @@ export var MscOptions = class MscOptions {
         this._gsettings.set_strv(HASS_ENABLED_RUNNABLES, entities);
     }
 
+    // Push button entities of menu (input_button and button domains)
+    get enabledPushButtons() {
+        return this._gsettings.get_strv(HASS_ENABLED_PUSH_BUTTONS);
+    }
+    set enabledPushButtons(entities) {
+        this._gsettings.set_strv(HASS_ENABLED_PUSH_BUTTONS, entities);
+    }
+
     // Panel extra sensors
 
     /**
@@ -200,12 +209,14 @@ export var MscOptions = class MscOptions {
         this.sensorLayout = normalizeSensorLayout(layout.concat(remaining));
     }
 
-    // abstraction layer for togglables, runnables and sensors 
+    // abstraction layer for togglables, runnables, pushbuttons and sensors
     getEnabledByType(type) {
         if (type === "runnable") {
             return this.enabledRunnables; // calls the getter
         } else if (type === "togglable") {
             return this.enabledEntities; // calls the getter
+        } else if (type === "pushbutton") {
+            return this.enabledPushButtons; // calls the getter
         } else if (type === "sensor") {
             return this.enabledSensors; // calls the getter
         }
@@ -215,6 +226,8 @@ export var MscOptions = class MscOptions {
             this.enabledRunnables = enabledEntities; // calls the setter
         } else if (type === "togglable") {
             this.enabledEntities = enabledEntities; // calls the setter
+        } else if (type === "pushbutton") {
+            this.enabledPushButtons = enabledEntities; // calls the setter
         } else if (type === "sensor") {
             this.enabledSensors = enabledEntities; // calls the setter
         }

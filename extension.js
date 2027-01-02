@@ -135,7 +135,7 @@ var HassPanelSensor = GObject.registerClass ({
 
 class TrayMenuItems {
     constructor(type, parentMenu) {
-        if (type !== "togglable" && type !== "runnable")
+        if (type !== "togglable" && type !== "runnable" && type !== "pushbutton")
             throw new Error(`Type ${type} is not supported in TrayMenuItems`)
 
         this.type = type;
@@ -159,8 +159,10 @@ class TrayMenuItems {
                 for (let [idx, entity] of results.entries()) {
                     if (entity.entity_id === "" || !entity.entity_id.includes("."))
                         continue
+                    let actionLabel = this.type === "togglable" ? _('Toggle:')
+                        : this.type === "runnable" ? _('Run:') : _('Press:');
                     let pmItem = new PopupMenu.PopupImageMenuItem(
-                        _(this.type === "togglable" ? 'Toggle:': 'Run:') + ' ' + entity.name,
+                        actionLabel + ' ' + entity.name,
                         Utils.getEntityIcon(entity.entity_id.split(".")[0]),
                     );
                     pmItem.connect('activate', () => {
@@ -168,6 +170,8 @@ class TrayMenuItems {
                             Utils.toggleEntity(entity)
                         else if (this.type === "runnable")
                             Utils.turnOnEntity(entity)
+                        else if (this.type === "pushbutton")
+                            Utils.pressEntity(entity)
                     });
                     this.menuItems.push({item: pmItem, entity: entity, index: idx});
 
@@ -223,8 +227,9 @@ var HassMenu = GObject.registerClass ({
         this.trayButton = null;
         this.trayIcon = null;
 
-        this.togglablesMenuItems = new TrayMenuItems("togglable", this.menu); 
+        this.togglablesMenuItems = new TrayMenuItems("togglable", this.menu);
         this.runnablesMenuItems = new TrayMenuItems("runnable", this.menu);
+        this.pushButtonsMenuItems = new TrayMenuItems("pushbutton", this.menu);
 
         this.panelSensorBox = null;
         this.panelSensors = {};
@@ -303,6 +308,7 @@ var HassMenu = GObject.registerClass ({
         else {
             this.togglablesMenuItems.refresh();
             this.runnablesMenuItems.refresh();
+            this.pushButtonsMenuItems.refresh();
             this._refreshPanelSensors();
         }
     }
@@ -474,6 +480,12 @@ var HassMenu = GObject.registerClass ({
         // Refresh runnable items a first time
         this.runnablesMenuItems.refresh();
 
+        // Connect the setting field that contain enabled push button entities
+        this._connectSettings([this.Settings.HASS_ENABLED_PUSH_BUTTONS], this.pushButtonsMenuItems.refresh.bind(this.pushButtonsMenuItems));
+
+        // Refresh push button items a first time
+        this.pushButtonsMenuItems.refresh();
+
         Utils._log("tray menu builded");
     }
 
@@ -481,6 +493,7 @@ var HassMenu = GObject.registerClass ({
         // Delete all the menu items
         this.togglablesMenuItems.delete();
         this.runnablesMenuItems.delete();
+        this.pushButtonsMenuItems.delete();
         this.menu.removeAll();
     }
 

@@ -65,6 +65,12 @@
       <description>Entity ids for home-assistant runnables (scenes and scripts). E.g. script.run_me.</description>
     </key>
 
+    <key type="as" name="hass-enabled-pushbuttons">
+      <default>[]</default>
+      <summary>Entity ids for home-assistant push buttons (button helpers and button entities).</summary>
+      <description>Entity ids for home-assistant push buttons (button helpers and button entities). E.g. input_button.ring_bell.</description>
+    </key>
+
     <key type="as" name="hass-enabled-sensor-ids">
       <default>[]</default>
       <summary>Entity ids for home assistant sensors.</summary>

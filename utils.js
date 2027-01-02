@@ -66,6 +66,7 @@ export function getTokenSchema() {
 
 const VALID_TOGGLABLES = ['switch.', 'light.', 'fan.', 'input_boolean.', 'media_player.'];
 const VALID_RUNNABLES = ['scene.', 'script.'];
+const VALID_PUSHBUTTONS = ['button.', 'input_button.'];
 
 /**
  *
@@ -295,7 +296,7 @@ export function invalidateEntitiesCache() {
 /**
  * Get entities by type
  *
- * @param {string} type The type of the entities to get ("runnable", "togglable", or "sensor") // TODO sensors! 
+ * @param {string} type The type of the entities to get ("runnable", "togglable", "pushbutton", or "sensor")
  * @param {Function} callback The callback to run with the result
  * @param {Function} on_error The callback to run on error
  * @param {Boolean} only_enabled Filter on enabled runnables (optional, default: false)
@@ -318,6 +319,7 @@ export function getEntitiesByType(type, callback, on_error=null, only_enabled=fa
                     let entitySupported = false;
                     if (type === "togglable") entitySupported = isEntitySupported(ent, VALID_TOGGLABLES)
                     else if (type === "runnable") entitySupported = isEntitySupported(ent, VALID_RUNNABLES)
+                    else if (type === "pushbutton") entitySupported = isEntitySupported(ent, VALID_PUSHBUTTONS)
 
                     if (entitySupported)
                         results.push({ 'entity_id': ent.entity_id, 'name': ent.name });
@@ -549,6 +551,36 @@ export function turnOnEntity(entity) {
 }
 
 /**
+ * Press a push button entity (button helper or button entity) in Home-Assistant
+ * @param {Object} entity The entity to press
+ */
+export function pressEntity(entity) {
+    let data = { "entity_id": entity.entity_id };
+    let domain = entity.entity_id.split(".")[0];  // e.g. input_button.ring_bell => input_button
+    send_async_request(
+        computeURL(`api/services/${domain}/press`),
+        'POST',
+        data,
+        function(response) {
+            _log(
+                'HA result pressing %s (%s): %s',
+                [entity.name, entity.entity_id, JSON.stringify(response)]
+            );
+            notify(
+                _('%s pressed').format(entity.name),
+                _('%s successfully pressed.').format(entity.name)
+            );
+        },
+        function() {
+            notify(
+                _('Error pressing %s').format(entity.name),
+                _('Error occured trying to press %s.').format(entity.name),
+            )
+        }
+    );
+}
+
+/**
  * Trigger Home-Assistant event by name
  * @param {String} eventName  The HA event name (start/stop/restart)
  */
@@ -640,6 +672,10 @@ export function arraysEqual(a, b) {
 export function getEntityIcon(domain) {
     let icon_path = _mainDir.get_path();
     switch (domain) {
+        case "button":
+        case "input_button":
+            icon_path += '/icons/button.svg';
+            break;
         case "scene":
             icon_path += '/icons/palette.svg';
             break;
